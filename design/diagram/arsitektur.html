@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Arsitektur StayEase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #fff; color: #222; }
+  .canvas { width: 1160px; margin: 0 auto; padding: 24px 30px 30px; box-sizing: border-box; }
+  h1 { margin: 0 0 4px; font-size: 22px; color: #1e3a8a; }
+  .sub { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .arrow { display: grid; place-items: center; width: 54px; color: #c9a227; font-size: 28px; font-weight: 800; }
+  .arrow small { display: block; font-size: 10px; color: #6b7280; font-weight: 600; text-align: center; line-height: 1.2; }
+  .layer { flex: 1; border: 2px solid #1e3a8a; border-radius: 14px; overflow: hidden; }
+  .layer .head { background: #1e3a8a; color: #fff; padding: 10px 14px; font-weight: 700; }
+  .layer .head span { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+  .layer ul { margin: 0; padding: 12px 14px 14px 30px; font-size: 13px; line-height: 1.65; }
+  .layer.gold { border-color: #c9a227; }
+  .layer.gold .head { background: #c9a227; }
+  .env {
+    margin-top: 18px;
+    border: 2px dashed #9ca3af;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #4b5563;
+    display: flex; justify-content: space-between;
+  }
+  .tree { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tree pre {
+    margin: 0;
+    background: #f6f7fb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .tree h2 { font-size: 14px; margin: 0 0 6px; color: #1e3a8a; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Arsitektur Aplikasi StayEase</h1>
+  <div class="sub">PHP Native server-rendered: setiap halaman PHP mengambil data dari MySQL lalu mengirim HTML + Bootstrap ke browser.</div>
+
+  <div class="flow">
+    <div class="layer">
+      <div class="head">Pengguna<span>Browser desktop &amp; HP</span></div>
+      <ul>
+        <li>Tamu: cek ketersediaan, reservasi, batal</li>
+        <li>Admin: kelola kamar &amp; reservasi, check-in/out</li>
+      </ul>
+    </div>
+    <div class="arrow"><div>&rarr;<small>HTTP<br>GET/POST</small></div></div>
+    <div class="layer gold">
+      <div class="head">Front End<span>tampilan di browser</span></div>
+      <ul>
+        <li>HTML5 + Bootstrap 5 (responsive)</li>
+        <li>CSS kustom, font Plus Jakarta Sans</li>
+        <li>JavaScript: validasi form, hitung total, konfirmasi hapus/batal</li>
+        <li>Bootstrap Icons</li>
+      </ul>
+    </div>
+    <div class="arrow"><div>&harr;<small>form &amp;<br>session</small></div></div>
+    <div class="layer">
+      <div class="head">Back End<span>PHP Native (Apache)</span></div>
+      <ul>
+        <li>Login/logout + session, cek role</li>
+        <li><code>password_hash()</code> / <code>password_verify()</code></li>
+        <li>CRUD dengan prepared statements (MySQLi)</li>
+        <li>Validasi server, cek ketersediaan, upload foto</li>
+      </ul>
+    </div>
+    <div class="arrow"><div>&harr;<small>SQL</small></div></div>
+    <div class="layer gold">
+      <div class="head">Database<span>MySQL: db_stayease</span></div>
+      <ul>
+        <li>users</li>
+        <li>tipe_kamar</li>
+        <li>kamar</li>
+        <li>reservasi</li>
+        <li>reservasi_kamar</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="env"><span><strong>Lingkungan:</strong> XAMPP (Apache + PHP + MySQL) di komputer lokal &middot; VS Code &middot; Browser</span><span>Deploy ke cloud: pengembangan lanjutan</span></div>
+
+  <div class="tree">
+    <div>
+      <h2>Struktur folder</h2>
+<pre>stayease/
+├── index.php            Beranda
+├── ketersediaan.php     Cek ketersediaan
+├── login.php, daftar.php, logout.php
+├── config/koneksi.php   koneksi MySQLi
+├── includes/            header, footer, cek_login
+├── tamu/                reservasi, reservasi_saya, batal
+├── admin/               dashboard, tipe_kamar, kamar,
+│                        reservasi, checkin, checkout, tamu
+├── assets/              css, js, img
+├── uploads/             foto tipe kamar
+└── db_stayease.sql</pre>
+    </div>
+    <div>
+      <h2>Alur utama</h2>
+<pre>1. Tamu memilih tanggal  → sistem menghitung Ketersediaan
+2. Tamu memilih jumlah per tipe → Reservasi (Dipesan)
+3. Admin memproses Check-in → memilih nomor Kamar
+   untuk setiap kamar yang dipesan   → status Check-in
+4. Admin memproses Check-out         → status Selesai
+   (Dibatalkan: oleh tamu/admin selama masih Dipesan)
+
+Ketersediaan tipe X pada [in, out):
+  kamar X berstatus aktif
+  − kamar X dipesan di reservasi Dipesan/Check-in
+    yang tanggalnya bertumpuk</pre>
+    </div>
+  </div>
+</div>
+</body>
+</html>

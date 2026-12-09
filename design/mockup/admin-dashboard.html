@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayEase Admin - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="admin-wrap">
+  <aside class="sidebar">
+    <a class="brand d-block mb-4 px-2" href="admin-dashboard.html"><i class="bi bi-buildings-fill"></i> Stay<span>Ease</span></a>
+    <nav class="nav flex-column gap-1">
+      <a class="nav-link active" href="admin-dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+      <a class="nav-link" href="admin-checkin.html"><i class="bi bi-journal-text"></i> Reservasi</a>
+      <a class="nav-link" href="#"><i class="bi bi-tags"></i> Tipe Kamar</a>
+      <a class="nav-link" href="admin-kamar.html"><i class="bi bi-door-closed"></i> Kamar</a>
+      <a class="nav-link" href="#"><i class="bi bi-people"></i> Data Tamu</a>
+      <hr>
+      <a class="nav-link text-danger" href="login.html"><i class="bi bi-box-arrow-left"></i> Keluar</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="mb-0">Dashboard</h1>
+        <p class="small-muted mb-0">Senin, 15 Desember 2026</p>
+      </div>
+      <div class="user-pill bg-white"><span>Admin: Rina Wulandari</span><span class="avatar">RW</span></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3">
+        <div class="panel stat d-flex gap-3 align-items-center">
+          <i class="bi bi-door-open ic-navy"></i>
+          <div><div class="num">14 <span class="fs-6 small-muted fw-semibold">/ 24</span></div><div class="small-muted">Kamar terisi</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="panel stat d-flex gap-3 align-items-center">
+          <i class="bi bi-box-arrow-in-right ic-green"></i>
+          <div><div class="num">4</div><div class="small-muted">Check-in hari ini</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="panel stat d-flex gap-3 align-items-center">
+          <i class="bi bi-box-arrow-right ic-red"></i>
+          <div><div class="num">2</div><div class="small-muted">Check-out hari ini</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="panel stat d-flex gap-3 align-items-center">
+          <i class="bi bi-journal-plus ic-gold"></i>
+          <div><div class="num">9</div><div class="small-muted">Menunggu check-in</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-xl-8">
+        <div class="panel p-0 overflow-hidden">
+          <div class="d-flex justify-content-between align-items-center p-3 px-4">
+            <h2 class="h6 fw-bold mb-0">Kedatangan hari ini</h2>
+            <a href="#" class="small text-navy fw-semibold text-decoration-none">Semua reservasi</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-se">
+              <thead><tr><th>Kode</th><th>Tamu</th><th>Kamar dipesan</th><th>Tanggal</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="fw-semibold">RSV-0012</td><td>Andi Pratama</td><td>2 Deluxe, 1 Family</td><td>15-17 Des</td><td><span class="st st-dipesan">Dipesan</span></td><td class="text-end"><a href="admin-checkin.html" class="btn btn-sm btn-navy rounded-pill px-3">Check-in</a></td></tr>
+                <tr><td class="fw-semibold">RSV-0011</td><td>Budi Santoso</td><td>1 Standard</td><td>15-16 Des</td><td><span class="st st-dipesan">Dipesan</span></td><td class="text-end"><a href="admin-checkin.html" class="btn btn-sm btn-navy rounded-pill px-3">Check-in</a></td></tr>
+                <tr><td class="fw-semibold">RSV-0010</td><td>Dewi Lestari</td><td>1 Suite</td><td>15-18 Des</td><td><span class="st st-dipesan">Dipesan</span></td><td class="text-end"><a href="admin-checkin.html" class="btn btn-sm btn-navy rounded-pill px-3">Check-in</a></td></tr>
+                <tr><td class="fw-semibold">RSV-0009</td><td>Siti Aminah</td><td>2 Standard</td><td>15-17 Des</td><td><span class="st st-checkin">Check-in</span></td><td class="text-end small-muted">102, 103</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel p-0 overflow-hidden mt-3">
+          <div class="p-3 px-4"><h2 class="h6 fw-bold mb-0">Check-out hari ini</h2></div>
+          <div class="table-responsive">
+            <table class="table table-se">
+              <thead><tr><th>Kode</th><th>Tamu</th><th>Nomor kamar</th><th>Total</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="fw-semibold">RSV-0005</td><td>Rizky Ramadhan</td><td>201</td><td>Rp 2.250.000</td><td class="text-end"><button class="btn btn-sm btn-outline-danger rounded-pill px-3">Check-out</button></td></tr>
+                <tr><td class="fw-semibold">RSV-0006</td><td>Putri Maharani</td><td>301, 302</td><td>Rp 4.400.000</td><td class="text-end"><button class="btn btn-sm btn-outline-danger rounded-pill px-3">Check-out</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-4">
+        <div class="panel">
+          <h2 class="h6 fw-bold mb-3">Kamar terisi per tipe</h2>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small"><span>Standard Room</span><span class="fw-semibold">6 / 10</span></div>
+            <div class="progress" style="height:8px"><div class="progress-bar bg-navy" style="width:60%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small"><span>Deluxe Room</span><span class="fw-semibold">5 / 8</span></div>
+            <div class="progress" style="height:8px"><div class="progress-bar bg-navy" style="width:62%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between small"><span>Family Room</span><span class="fw-semibold">2 / 4</span></div>
+            <div class="progress" style="height:8px"><div class="progress-bar bg-navy" style="width:50%"></div></div>
+          </div>
+          <div>
+            <div class="d-flex justify-content-between small"><span>Suite Room</span><span class="fw-semibold">1 / 2</span></div>
+            <div class="progress" style="height:8px"><div class="progress-bar bg-navy" style="width:50%"></div></div>
+          </div>
+        </div>
+
+        <div class="panel mt-3">
+          <h2 class="h6 fw-bold mb-2">Kamar dalam perbaikan</h2>
+          <p class="small-muted mb-2">Tidak dihitung dalam ketersediaan.</p>
+          <span class="badge text-bg-warning rounded-pill">Kamar 108</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

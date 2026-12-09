@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayEase Hotel - Form Reservasi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md navbar-se py-3">
+  <div class="container">
+    <a class="brand" href="index.html"><i class="bi bi-buildings-fill"></i> Stay<span>Ease</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav mx-auto gap-md-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link active" href="ketersediaan.html">Cek Ketersediaan</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservasi-saya.html">Reservasi Saya</a></li>
+      </ul>
+      <div class="user-pill"><span>Andi Pratama</span><span class="avatar">AP</span></div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+
+  <a href="ketersediaan.html" class="small-muted text-decoration-none"><i class="bi bi-chevron-left"></i> Kembali ke hasil pencarian</a>
+  <h1 class="h3 fw-bold mt-2 mb-3">Buat Reservasi</h1>
+
+  <div class="gallery mb-4">
+    <img src="assets/img/deluxe.jpg" alt="Deluxe Room">
+    <img src="assets/img/standard.jpg" alt="Standard Room">
+    <img src="assets/img/family.jpg" alt="Family Room">
+    <img src="assets/img/hotel.jpg" alt="Kolam renang">
+    <img src="assets/img/suite.jpg" alt="Suite Room">
+  </div>
+
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-7">
+      <h2 class="h5 fw-bold mb-1">Pilih jumlah kamar per tipe</h2>
+      <p class="small-muted">Nomor kamar ditentukan oleh petugas saat check-in.</p>
+
+      <div class="stepper-row">
+        <div>
+          <strong>Standard Room</strong>
+          <div class="small-muted">Rp 450.000 / malam &middot; tersisa 6</div>
+        </div>
+        <div class="stepper"><button type="button">&minus;</button><span>0</span><button type="button">+</button></div>
+      </div>
+      <div class="stepper-row">
+        <div>
+          <strong>Deluxe Room</strong>
+          <div class="small-muted">Rp 750.000 / malam &middot; tersisa 3</div>
+        </div>
+        <div class="stepper"><button type="button">&minus;</button><span>2</span><button type="button">+</button></div>
+      </div>
+      <div class="stepper-row">
+        <div>
+          <strong>Family Room</strong>
+          <div class="small-muted">Rp 1.100.000 / malam &middot; tersisa 1</div>
+        </div>
+        <div class="stepper"><button type="button">&minus;</button><span>1</span><button type="button">+</button></div>
+      </div>
+      <div class="stepper-row text-body-tertiary">
+        <div>
+          <strong>Suite Room</strong>
+          <div class="small">Penuh pada tanggal ini</div>
+        </div>
+        <div class="stepper"><button type="button" disabled>&minus;</button><span>0</span><button type="button" disabled>+</button></div>
+      </div>
+
+      <h2 class="h5 fw-bold mt-4 mb-3">Data pemesan</h2>
+      <div class="d-flex align-items-center gap-3 border rounded-4 p-3">
+        <span class="avatar" style="width:44px;height:44px;">AP</span>
+        <div>
+          <strong>Andi Pratama</strong>
+          <div class="small-muted">andi.pratama@example.com &middot; 0812-3456-7890</div>
+        </div>
+        <span class="ms-auto small-muted">Diambil dari akun Anda</span>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="booking-card">
+        <p class="mb-3"><span class="h4 fw-bold">Rp 2.600.000</span> <span class="small-muted">/ malam</span></p>
+        <div class="date-box mb-3">
+          <div><label>CHECK-IN</label>15/12/2026</div>
+          <div><label>CHECK-OUT</label>17/12/2026</div>
+        </div>
+        <div class="d-flex justify-content-between small mb-2"><span>Deluxe Room &times; 2 &times; 2 malam</span><span>Rp 3.000.000</span></div>
+        <div class="d-flex justify-content-between small mb-3"><span>Family Room &times; 1 &times; 2 malam</span><span>Rp 2.200.000</span></div>
+        <hr>
+        <div class="d-flex justify-content-between fw-bold mb-3"><span>Total (3 kamar)</span><span>Rp 5.200.000</span></div>
+        <button class="btn btn-navy w-100 py-2 rounded-3 fw-semibold">Pesan Sekarang</button>
+        <p class="small-muted text-center mt-2 mb-0"><i class="bi bi-info-circle"></i> Pembayaran dilakukan di hotel saat check-in</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site mt-5 py-4">
+  <div class="container d-flex flex-wrap justify-content-between gap-2 small-muted">
+    <span><strong class="text-navy">StayEase Hotel</strong> &middot; Jl. Melati Raya No. 12, Sidoarjo, Jawa Timur</span>
+    <span>Check-in 14.00 &middot; Check-out 12.00</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

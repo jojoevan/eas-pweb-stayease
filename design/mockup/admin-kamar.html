@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayEase Admin - Kamar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="admin-wrap">
+  <aside class="sidebar">
+    <a class="brand d-block mb-4 px-2" href="admin-dashboard.html"><i class="bi bi-buildings-fill"></i> Stay<span>Ease</span></a>
+    <nav class="nav flex-column gap-1">
+      <a class="nav-link" href="admin-dashboard.html"><i class="bi bi-grid"></i> Dashboard</a>
+      <a class="nav-link" href="admin-checkin.html"><i class="bi bi-journal-text"></i> Reservasi</a>
+      <a class="nav-link" href="#"><i class="bi bi-tags"></i> Tipe Kamar</a>
+      <a class="nav-link active" href="admin-kamar.html"><i class="bi bi-door-closed"></i> Kamar</a>
+      <a class="nav-link" href="#"><i class="bi bi-people"></i> Data Tamu</a>
+      <hr>
+      <a class="nav-link text-danger" href="login.html"><i class="bi bi-box-arrow-left"></i> Keluar</a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <div>
+        <h1 class="mb-0">Kamar</h1>
+        <p class="small-muted mb-0">24 kamar di 4 lantai</p>
+      </div>
+      <button class="btn btn-navy rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#formKamar"><i class="bi bi-plus-lg"></i> Tambah Kamar</button>
+    </div>
+
+    <div class="alert alert-danger rounded-3 small py-2">
+      <i class="bi bi-exclamation-triangle"></i> Kamar 104 tidak bisa dihapus karena sudah pernah ditempati. Ubah statusnya menjadi Perbaikan jika kamar tidak bisa dipakai.
+    </div>
+
+    <div class="panel p-0 overflow-hidden">
+      <div class="d-flex flex-wrap gap-2 p-3">
+        <div class="search-wrap flex-grow-1" style="max-width: 320px;">
+          <i class="bi bi-search"></i>
+          <input class="form-control search-input" placeholder="Cari nomor kamar...">
+        </div>
+        <select class="form-select w-auto rounded-pill"><option>Semua tipe</option></select>
+        <select class="form-select w-auto rounded-pill"><option>Semua status</option></select>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-se">
+          <thead><tr><th>No. Kamar</th><th>Lantai</th><th>Tipe Kamar</th><th>Status</th><th>Hari ini</th><th class="text-end">Aksi</th></tr></thead>
+          <tbody>
+            <tr><td class="fw-bold">101</td><td>1</td><td>Standard Room</td><td><span class="st st-checkin">Aktif</span></td><td class="small-muted">Kosong</td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">102</td><td>1</td><td>Standard Room</td><td><span class="st st-checkin">Aktif</span></td><td><span class="text-navy fw-semibold">Terisi</span> <span class="small-muted">RSV-0009</span></td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">103</td><td>1</td><td>Standard Room</td><td><span class="st st-checkin">Aktif</span></td><td><span class="text-navy fw-semibold">Terisi</span> <span class="small-muted">RSV-0009</span></td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">104</td><td>1</td><td>Standard Room</td><td><span class="st st-checkin">Aktif</span></td><td class="small-muted">Kosong</td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">108</td><td>1</td><td>Standard Room</td><td><span class="st" style="background:#fef3c7;color:#92400e">Perbaikan</span></td><td class="small-muted">-</td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">201</td><td>2</td><td>Deluxe Room</td><td><span class="st st-checkin">Aktif</span></td><td><span class="text-navy fw-semibold">Terisi</span> <span class="small-muted">RSV-0005</span></td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">203</td><td>2</td><td>Deluxe Room</td><td><span class="st st-checkin">Aktif</span></td><td class="small-muted">Kosong</td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">301</td><td>3</td><td>Family Room</td><td><span class="st st-checkin">Aktif</span></td><td><span class="text-navy fw-semibold">Terisi</span> <span class="small-muted">RSV-0006</span></td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+            <tr><td class="fw-bold">401</td><td>4</td><td>Suite Room</td><td><span class="st st-checkin">Aktif</span></td><td class="small-muted">Kosong</td><td class="text-end"><button class="btn btn-sm btn-light"><i class="bi bi-pencil"></i></button> <button class="btn btn-sm btn-light text-danger"><i class="bi bi-trash"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex justify-content-between align-items-center p-3 small-muted">
+        <span>Menampilkan 9 dari 24 kamar</span>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item active"><a class="page-link bg-navy border-0" href="#">1</a></li>
+          <li class="page-item"><a class="page-link text-body" href="#">2</a></li>
+          <li class="page-item"><a class="page-link text-body" href="#">3</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Tambah/Edit Kamar -->
+<div class="modal fade" id="formKamar" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h2 class="modal-title h5 fw-bold">Tambah Kamar</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Nomor kamar</label>
+            <input class="form-control" value="209">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Lantai</label>
+            <input type="number" class="form-control" value="2">
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Tipe kamar</label>
+            <select class="form-select"><option>Deluxe Room</option></select>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Status</label>
+            <select class="form-select"><option>Aktif</option><option>Perbaikan</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-navy rounded-pill px-3">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

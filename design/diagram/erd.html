@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ERD StayEase</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; background: #fff; }
+  .canvas { position: relative; width: 1160px; height: 700px; margin: 0 auto; }
+  h1 { position: absolute; left: 30px; top: 18px; margin: 0; font-size: 22px; color: #1e3a8a; }
+  h1 span { display: block; font-size: 13px; font-weight: 400; color: #6b7280; }
+  .tbl {
+    position: absolute;
+    width: 300px;
+    border: 2px solid #1e3a8a;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+  }
+  .tbl .head { background: #1e3a8a; color: #fff; font-weight: 700; padding: 8px 12px; font-size: 14px; }
+  .tbl .c { display: flex; justify-content: space-between; padding: 5px 12px; border-top: 1px solid #eef0f5; }
+  .tbl .c span:last-child { color: #6b7280; font-size: 12px; }
+  .k { font-size: 10px; font-weight: 700; border-radius: 4px; padding: 1px 5px; margin-right: 6px; }
+  .pk { background: #c9a227; color: #fff; }
+  .fk { background: #e0e7ff; color: #1e3a8a; }
+  .uq { background: #f3f4f6; color: #4b5563; }
+  svg { position: absolute; inset: 0; }
+  .lbl { font: 700 13px "Plus Jakarta Sans", sans-serif; fill: #c9a227; }
+  .rel { font: 600 12px "Plus Jakarta Sans", sans-serif; fill: #6b7280; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>ERD Database StayEase<span>5 tabel &middot; MySQL &middot; PK = primary key, FK = foreign key, UQ = unique</span></h1>
+
+  <svg width="1160" height="700">
+    <g stroke="#1e3a8a" stroke-width="2" fill="none">
+      <!-- users -> reservasi -->
+      <path d="M330 170 H430"/>
+      <!-- reservasi -> reservasi_kamar -->
+      <path d="M580 390 V450"/>
+      <!-- tipe_kamar -> reservasi_kamar -->
+      <path d="M830 200 H780 V520 H730"/>
+      <!-- tipe_kamar -> kamar -->
+      <path d="M980 318 V450"/>
+      <!-- kamar -> reservasi_kamar -->
+      <path d="M830 600 H730" stroke-dasharray="6 4"/>
+    </g>
+    <text class="lbl" x="336" y="162">1</text><text class="lbl" x="414" y="162">N</text>
+    <text class="rel" x="345" y="190">membuat</text>
+    <text class="lbl" x="588" y="406">1</text><text class="lbl" x="588" y="446">N</text>
+    <text class="rel" x="596" y="428">berisi</text>
+    <text class="lbl" x="814" y="192">1</text><text class="lbl" x="736" y="512">N</text>
+    <text class="rel" x="788" y="360">dipesan</text>
+    <text class="lbl" x="988" y="336">1</text><text class="lbl" x="988" y="446">N</text>
+    <text class="rel" x="996" y="400">punya</text>
+    <text class="lbl" x="814" y="592">1</text><text class="lbl" x="736" y="592">N</text>
+    <text class="rel" x="740" y="620">ditempatkan</text>
+    <text class="rel" x="740" y="636">(NULL s.d. check-in)</text>
+  </svg>
+
+  <div class="tbl" style="left:30px; top:90px;">
+    <div class="head">users</div>
+    <div class="c"><span><span class="k pk">PK</span>id</span><span>INT</span></div>
+    <div class="c"><span>nama</span><span>VARCHAR(100)</span></div>
+    <div class="c"><span><span class="k uq">UQ</span>email</span><span>VARCHAR(100)</span></div>
+    <div class="c"><span>no_hp</span><span>VARCHAR(20)</span></div>
+    <div class="c"><span>password</span><span>VARCHAR(255)</span></div>
+    <div class="c"><span>role</span><span>ENUM(admin, tamu)</span></div>
+    <div class="c"><span>created_at</span><span>DATETIME</span></div>
+  </div>
+
+  <div class="tbl" style="left:430px; top:90px;">
+    <div class="head">reservasi</div>
+    <div class="c"><span><span class="k pk">PK</span>id</span><span>INT</span></div>
+    <div class="c"><span><span class="k uq">UQ</span>kode</span><span>VARCHAR(10)</span></div>
+    <div class="c"><span><span class="k fk">FK</span>user_id</span><span>INT</span></div>
+    <div class="c"><span>tanggal_checkin</span><span>DATE</span></div>
+    <div class="c"><span>tanggal_checkout</span><span>DATE</span></div>
+    <div class="c"><span>total_harga</span><span>INT</span></div>
+    <div class="c"><span>status</span><span>ENUM(4 status)</span></div>
+    <div class="c"><span>waktu_checkin</span><span>DATETIME NULL</span></div>
+    <div class="c"><span>waktu_checkout</span><span>DATETIME NULL</span></div>
+    <div class="c"><span>created_at</span><span>DATETIME</span></div>
+  </div>
+
+  <div class="tbl" style="left:830px; top:90px;">
+    <div class="head">tipe_kamar</div>
+    <div class="c"><span><span class="k pk">PK</span>id</span><span>INT</span></div>
+    <div class="c"><span>nama</span><span>VARCHAR(50)</span></div>
+    <div class="c"><span>deskripsi</span><span>TEXT</span></div>
+    <div class="c"><span>harga_per_malam</span><span>INT</span></div>
+    <div class="c"><span>kapasitas</span><span>TINYINT</span></div>
+    <div class="c"><span>fasilitas</span><span>VARCHAR(255)</span></div>
+    <div class="c"><span>foto</span><span>VARCHAR(255)</span></div>
+  </div>
+
+  <div class="tbl" style="left:430px; top:450px;">
+    <div class="head">reservasi_kamar</div>
+    <div class="c"><span><span class="k pk">PK</span>id</span><span>INT</span></div>
+    <div class="c"><span><span class="k fk">FK</span>reservasi_id</span><span>INT</span></div>
+    <div class="c"><span><span class="k fk">FK</span>tipe_kamar_id</span><span>INT</span></div>
+    <div class="c"><span><span class="k fk">FK</span>kamar_id</span><span>INT NULL</span></div>
+    <div class="c"><span>harga_per_malam</span><span>INT</span></div>
+  </div>
+
+  <div class="tbl" style="left:830px; top:450px;">
+    <div class="head">kamar</div>
+    <div class="c"><span><span class="k pk">PK</span>id</span><span>INT</span></div>
+    <div class="c"><span><span class="k uq">UQ</span>nomor</span><span>VARCHAR(10)</span></div>
+    <div class="c"><span>lantai</span><span>TINYINT</span></div>
+    <div class="c"><span><span class="k fk">FK</span>tipe_kamar_id</span><span>INT</span></div>
+    <div class="c"><span>status</span><span>ENUM(aktif, perbaikan)</span></div>
+  </div>
+</div>
+</body>
+</html>
